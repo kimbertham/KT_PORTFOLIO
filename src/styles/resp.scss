@@ -1,9 +1,7 @@
 @import './main.scss';
 
 
-.centerM {
-  @extend .center;
-}
+
 
 @media screen and (max-width: 800px) {
 
@@ -21,7 +19,7 @@
   //------------about ------------------
 
   .a-cont{
-  @extend .centerM;
+  @include center;
   height: 100vh;
   flex-direction: column !important;
 
@@ -120,7 +118,7 @@
     }
 
     .c-form {
-      @extend .centerM;
+      @include center;
       width: auto;
     * { 
       width: 80%;

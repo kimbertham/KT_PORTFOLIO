@@ -1,4 +1,5 @@
 import React from 'react'
+import { BrowserRouter, Switch, Route } from 'react-router-dom'
 import { ParallaxProvider } from 'react-scroll-parallax'
 
 import Banner from './components/Banner'
@@ -7,45 +8,60 @@ import Skills from './components/Skills'
 import Projects from './components/Projcts'
 import Contact from './components/Contact'
 import SideMenu from './components/SideMenu'
+import CV from './components/CV'
 
-
-class App extends React.Component {
+class HomePage extends React.Component {
   state = {
     side: false
   }
 
   section = s => {
-    this[s].scrollIntoView({ behavior: 'smooth' })  
+    this[s].scrollIntoView({ behavior: 'smooth' })
   }
 
   render() {
     return (
-      <div>
+      <>
+        <SideMenu section={this.section} />
 
-        <SideMenu section={this.section}/>
-        
         <ParallaxProvider>
-          <Banner section={this.section}/>
+          <Banner section={this.section} />
         </ParallaxProvider>
 
         <div ref={l => this.about = l}>
-          <About/>
+          <About />
         </div>
+
         <div ref={l => this.skills = l}>
           <Skills />
         </div>
+
         <div ref={l => this.projects = l}>
-          <Projects/>
-        </div>
-        <div  ref={l => this.contact = l}>
-          <Contact/>
+          <Projects />
         </div>
 
-        <div className='footer'>
-          <p>Thanks for stopping by</p>
-          <p> KIMBERELY THAM PORTFOLIO 2021</p>
+        <div ref={l => this.contact = l}>
+          <Contact />
         </div>
-      </div>
+
+        <div className="footer">
+          <p>Thanks for stopping by</p>
+          <p>KIMBERLEY THAM PORTFOLIO 2021</p>
+        </div>
+      </>
+    )
+  }
+}
+
+class App extends React.Component {
+  render() {
+    return (
+      <BrowserRouter>
+        <Switch>
+          <Route exact path="/" component={HomePage} />
+          <Route path="/CV" component={CV} />
+        </Switch>
+      </BrowserRouter>
     )
   }
 }
